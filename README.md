@@ -122,6 +122,16 @@ version = "2.0.0"
 `mcApi` and `discord.avatarUrl` are optional. Config files written by older versions keep working without them
 (the defaults above are used); add the blocks manually to enable mc-api.
 
+## Permissions
+
+| Permission | Effect |
+|------------|--------|
+| `noticeconnect.hide.join` | No join announcement for this player: neither the in-game message (normal or first join) nor the Discord webhook |
+| `noticeconnect.hide.left` | No leave announcement for this player: neither the in-game message nor the Discord webhook |
+| `noticeconnect.sync` | `/noticeconnect sync` |
+
+Hidden players are still recorded in the database and registered with mc-api.
+
 ## mc-api
 
 When `mcApi.enabled` is `true`, NoticeConnect registers players to mc-api.

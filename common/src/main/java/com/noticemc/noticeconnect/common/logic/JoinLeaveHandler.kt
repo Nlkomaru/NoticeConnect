@@ -82,6 +82,8 @@ object JoinLeaveHandler {
         firstJoin: Boolean,
         registered: CompletableFuture<Boolean>,
     ) {
+        // hide はボットや見えない管理者向け。通常・初参加のメッセージも Discord 通知も出さない (記録と mc-api 登録はする)
+        if (hasPermissionHide) return
         val replaceName = CustomConfig.config.replace[serverName] ?: serverName
 
         val discordJoin: String
@@ -90,7 +92,7 @@ object JoinLeaveHandler {
         if (!firstJoin) {
             val loginMessage: String = CustomConfig.config.message.join.random()
 
-            if (!StringUtils.isBlank(loginMessage) && !hasPermissionHide) {
+            if (!StringUtils.isBlank(loginMessage)) {
                 val replacedMessage = loginMessage.replace("<name>", playerName).replace("<currentServerName>", replaceName)
                 sendAudienceMessage(mm.deserialize(replacedMessage))
             }
@@ -146,11 +148,12 @@ object JoinLeaveHandler {
     }
 
     private fun announceLeave(uuid: UUID, playerName: String, serverName: String, hasPermissionHide: Boolean) {
+        if (hasPermissionHide) return
         val replaceName = CustomConfig.config.replace[serverName] ?: serverName
 
         val leftMessage: String = CustomConfig.config.message.left.random()
 
-        if (!StringUtils.isBlank(leftMessage) && !hasPermissionHide) {
+        if (!StringUtils.isBlank(leftMessage)) {
             val replacedMessage = leftMessage.replace("<name>", playerName).replace("<currentServerName>", replaceName)
             sendAudienceMessage(mm.deserialize(replacedMessage))
         }
