@@ -20,19 +20,12 @@ allprojects {
     }
 
     java {
-        val version = JavaVersion.VERSION_21
-        sourceCompatibility = version
-        targetCompatibility = version
+        toolchain.languageVersion = JavaLanguageVersion.of(25)
     }
 
     tasks {
         withType<JavaCompile> {
             options.encoding = "UTF-8"
-        }
-        withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-            compilerOptions {
-                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
-            }
         }
     }
 }
