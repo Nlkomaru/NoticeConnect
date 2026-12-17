@@ -6,6 +6,8 @@ name: Dependabot auto-merge
 # マージ後の push で既定ブランチのワークフローも起動する。
 on:
   workflow_run:
+    workflows:
+      - "PR Preview Build"
     types: [completed]
 
 permissions:
