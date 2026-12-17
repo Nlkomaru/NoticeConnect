@@ -50,7 +50,7 @@ jobs:
           cp ./paper/build/libs/NoticeConnect-Paper-*.jar ./artifacts/NoticeConnect-Paper-${{ env.COMMIT_SHORT_SHA }}.jar 2>/dev/null || true
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: jars
           path: ./artifacts/
