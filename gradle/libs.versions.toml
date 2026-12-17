@@ -1,16 +1,16 @@
 [versions]
-kotlin = "2.3.20"
-serialization = "1.11.0"
-typesafe = "1.4.3"
+kotlin = "2.5.0"
+serialization = "1.13.0"
+typesafe = "1.4.10"
 adventure = "5.2.0"
-sqlite = "3.49.1.0"
+sqlite = "3.55.0.0"
 lamp = "3.3.5"
 velocity = "3.4.0-SNAPSHOT"
 paper = "1.21.4-R0.1-SNAPSHOT"
 shadow = "8.3.6"
-commons-lang = "3.17.0"
+commons-lang = "3.22.0"
 configurate = "4.2.0"
-exposed = "1.6.0"
+exposed = "1.6.1"
 
 [libraries]
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib-jdk8" }
@@ -32,8 +32,8 @@ configurate-hocon = { group = "org.spongepowered", name = "configurate-hocon", v
 exposed-core = { group = "org.jetbrains.exposed", name = "exposed-core", version.ref = "exposed" }
 exposed-jdbc = { group = "org.jetbrains.exposed", name = "exposed-jdbc", version.ref = "exposed" }
 exposed-migration-jdbc = { group = "org.jetbrains.exposed", name = "exposed-migration-jdbc", version.ref = "exposed" }
-slf4j-simple = { group = "org.slf4j", name = "slf4j-simple", version = "2.0.16" }
-slf4j-api = { group = "org.slf4j", name = "slf4j-api", version = "2.0.16" }
+slf4j-simple = { group = "org.slf4j", name = "slf4j-simple", version = "2.0.20" }
+slf4j-api = { group = "org.slf4j", name = "slf4j-api", version = "2.0.20" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
