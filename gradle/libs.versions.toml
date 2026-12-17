@@ -2,7 +2,7 @@
 kotlin = "2.3.20"
 serialization = "1.11.0"
 typesafe = "1.4.3"
-adventure = "4.19.0"
+adventure = "5.2.0"
 sqlite = "3.49.1.0"
 lamp = "3.3.5"
 velocity = "3.4.0-SNAPSHOT"
